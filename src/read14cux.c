@@ -18,6 +18,7 @@ int main(int argc, char** argv)
   c14cux_version ver;
   c14cux_info info;
   FILE* fp;
+  int outPathPos = 4;
   int retVal = 0;
   int bytePos = 0;
   unsigned int baud = C14CUX_BAUD;
@@ -43,6 +44,7 @@ int main(int argc, char** argv)
       baud = strtoul(argv[3], NULL, 10);
       addr = strtoul(argv[4], NULL, 0);
       len = strtoul(argv[5], NULL, 0);
+      outPathPos = 6;
     }
   }
   else
@@ -58,19 +60,19 @@ int main(int argc, char** argv)
     if (c14cux_readMem(&info, addr, len, readBuf))
     {
       // if a filename was specified, write to the file rather than STDOUT
-      if (argc >= 5)
+      if (argc > outPathPos)
       {
-        fp = fopen(argv[4], "wb");
+        fp = fopen(argv[outPathPos], "wb");
 
         if (fp != NULL)
         {
           if (fwrite(readBuf, 1, len, fp) == len)
           {
-            printf("File '%s' written.\n", argv[4]);
+            printf("File '%s' written.\n", argv[outPathPos]);
           }
           else
           {
-            printf("Error: failed to write file '%s'.\n", argv[4]);
+            printf("Error: failed to write file '%s'.\n", argv[outPathPos]);
             retVal = -1;
           }
 
